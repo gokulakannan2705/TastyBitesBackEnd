@@ -1,8 +1,8 @@
 const express = require("express");
 const router = express.Router();
-const Recipe = require("../models/Recipe");
+const Recipe = require("../models/Recipe");  // ✅ Correct import
 
-// GET all recipes
+// ✅ GET all recipes
 router.get("/", async (req, res) => {
   try {
     const recipes = await Recipe.find();
@@ -12,7 +12,7 @@ router.get("/", async (req, res) => {
   }
 });
 
-// GET single recipe by ID
+// ✅ GET single recipe by ID
 router.get("/:id", async (req, res) => {
   try {
     const recipe = await Recipe.findById(req.params.id);
@@ -23,7 +23,7 @@ router.get("/:id", async (req, res) => {
   }
 });
 
-// POST create a new recipe
+// ✅ Create a new recipe
 router.post("/", async (req, res) => {
   try {
     const recipe = await Recipe.create(req.body);
@@ -33,20 +33,22 @@ router.post("/", async (req, res) => {
   }
 });
 
-// ✅ PUT update recipe by ID (for edit)
+// ✅ Update recipe by ID
 router.put("/:id", async (req, res) => {
   try {
     const updatedRecipe = await Recipe.findByIdAndUpdate(
       req.params.id,
       req.body,
-      { new: true } // return updated document
+      { new: true }
     );
+
     if (!updatedRecipe)
       return res.status(404).json({ message: "Recipe not found" });
 
-    res
-      .status(200)
-      .json({ message: "Recipe updated successfully", updatedRecipe });
+    res.status(200).json({
+      message: "Recipe updated successfully",
+      updatedRecipe,
+    });
   } catch (error) {
     res.status(500).json({ message: "Server error", error: error.message });
   }
@@ -56,6 +58,7 @@ router.put("/:id", async (req, res) => {
 router.delete("/:id", async (req, res) => {
   try {
     const deletedRecipe = await Recipe.findByIdAndDelete(req.params.id);
+
     if (!deletedRecipe)
       return res.status(404).json({ message: "Recipe not found" });
 
