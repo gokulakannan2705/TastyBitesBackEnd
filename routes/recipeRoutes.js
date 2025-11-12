@@ -12,7 +12,6 @@ router.get("/", async (req, res) => {
   }
 });
 
-// ✅ GET single recipe by ID
 router.get("/:id", async (req, res) => {
   try {
     const recipe = await Recipe.findById(req.params.id);
